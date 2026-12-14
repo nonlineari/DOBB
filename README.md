@@ -25,4 +25,6 @@ DOS Overair Binding Browsers. Before the next distribution, open the hits in Kat
 
 `check-slate.sh` only checks that `java`, `javac`, `python3`, and `ffmpeg` are on `PATH`.
 
+The online system statement is `ONLINE-SYSTEM.md`. No authorizations are committed when a Common Information Model of this program has any remote operation.
+
 The v2.1.2 plan is `dobb/v2.1.2.md`. Kate 26.08.3 is already installed for user `nls`. Its LSP client starts `clangd` for the C. `dobb/kate/servers.sh` names the Python package a person still installs, and the Java server that is not in the repositories.
