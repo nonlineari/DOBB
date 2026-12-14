@@ -17,3 +17,5 @@ patch -p1 < /path/to/DOBB/dobb/patches/0002-scis-noiseprotocol.patch
 ```
 
 On this machine both trees already have the change. The next `cabal build` in SCIS produces the two executables. Until that build, the wrappers call `cabal run`.
+
+`GravityDesktop/Sigma9.java` is the Java greeting and was already in this tree. Gravity Serve does not load that file. It imports `sigma9.py` from the same folder. That Python greeting is `GravityDesktop/sigma9.py`. The nine bytes are `GRAVITY`, then `0x00`, then `0x01`.
