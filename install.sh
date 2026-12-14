@@ -17,6 +17,7 @@ mkdir -p "$DEST"
 tar -C "$SRC" --exclude .git -cf - \
   GravityDesktop GravitySwitcher GravityServe Gravity-NLS \
   README.md MECHANICS.md LABEL version.json dobb install.sh check-slate.sh \
+  GETTING-LIVE.md ONLINE-SYSTEM.md READING.md LICENSE \
   | tar -C "$DEST" -xf -
 chmod +x "$DEST/install.sh" "$DEST/check-slate.sh" "$DEST/dobb/dobb.sh" \
   "$DEST/GravityDesktop/run.sh" "$DEST/GravitySwitcher/run.sh" \
@@ -26,4 +27,5 @@ echo "DOBB 2.0 installed at $DEST"
 echo "Desktop   $DEST/GravityDesktop/run.sh"
 echo "Switcher  $DEST/GravitySwitcher/run.sh"
 echo "Serve     $DEST/GravityServe/run-gravity-serve.sh"
+echo "Live ops  $DEST/GETTING-LIVE.md"
 echo "Kernel was not changed."

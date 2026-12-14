@@ -2,6 +2,8 @@
 
 These are the Noise Protocol pieces the remaining trees were missing. DOBB looks for them beside itself, then under `~/Projects`. Neither patch opens a remote session, and neither commits an authorization.
 
+Full new-machine start order (Serve + Desktop live): see `GETTING-LIVE.md` at the DOBB root.
+
 | Patch | Tree | What it adds |
 |---|---|---|
 | `0001-ncomm-noiseprotocol.patch` | NCOMM `ncomm.sh` | `ncomm.sh noise`, a local check for the three SCIS tools |

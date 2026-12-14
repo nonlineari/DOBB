@@ -15,6 +15,14 @@ GitHub `nonlineari/GravityDesktop` is still **v1.1.12** (pushed 2026-09-29, bran
 
 `install.sh` copies this tree into `~/Gravity-v2.0` unless you pass another directory under your home. It refuses `/`, `/boot`, and `/usr`.
 
+## Getting Gravity live (new machine / other users)
+
+Step-by-step operations — slate, install, agreement, NCOMM, SCIS, start order, verify:
+
+**[GETTING-LIVE.md](GETTING-LIVE.md)**
+
+Noise Protocol patches for the companion trees: `dobb/patches/README.md`.
+
 ## APR12
 
 The picture stays a picture. The soundtrack is a sibling `.nls` file. Switcher looks for `../Gravity-NLS/apr12/apr12_play.py` first. The codec page is `Gravity-NLS/docs/nlsc.html`. The working relationship is written in `MECHANICS.md`.
