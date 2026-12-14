@@ -1,0 +1,24 @@
+Gravity v1.2.1
+released 2026-12-15
+editors for the next cut: Kate, BBEdit
+kernel: not updated by this program
+
+file preference
+  source over class files
+  GravityDesktop/GravityDesktop.java
+  GravityDesktop/DemosceneEngine.java
+  GravityDesktop/Sigma9.java
+  GravityDesktop/run.sh
+  GravitySwitcher/GravitySwitcher.java
+  GravitySwitcher/run.sh
+  GravityServe/nls_video_pipe.py
+  GravityServe/gravity_serve.html
+  GravityServe/run-gravity-serve.sh
+  Gravity-NLS/  codec, APR12 player, docs/nlsc.html
+
+kept out
+  .class
+  .venv
+  atlas
+  video and Downloads
+  this machine's /home/nls paths

@@ -1,0 +1,23 @@
+{
+  "name": "Gravity",
+  "version": "1.2.1",
+  "tag": "v1.2.1",
+  "released": "2026-12-15",
+  "description": "Userspace Gravity program: Desktop, Switcher, Serve, and Gravity-NLS. No kernel update.",
+  "from": "1.2.0 debug on this machine. GitHub GravityDesktop was still v1.1.12.",
+  "components": {
+    "gravity_desktop": {"version": "1.2.1", "main": "GravityDesktop/GravityDesktop.java"},
+    "gravity_switcher": {"version": "1.2.1", "main": "GravitySwitcher/GravitySwitcher.java"},
+    "gravity_serve": {"version": "1.2.1", "main": "GravityServe/gravity_serve.html"},
+    "gravity_nls": {"version": "1.2.1", "main": "Gravity-NLS/apr12/apr12_play.py"}
+  },
+  "ports": {"gravity_server": 4242, "gravity_serve": 8766},
+  "changelog": {
+    "1.2.1": [
+      "DOBB: this machine's home, hostname, and Debian apt lines are not part of the program",
+      "APR12 plays a picture and a sibling .nls. The codec stays in Gravity-NLS",
+      "Folders are GravityDesktop, GravitySwitcher, GravityServe, and Gravity-NLS",
+      "Install copies into the home directory and does not update the kernel"
+    ]
+  }
+}
