@@ -5,8 +5,20 @@ cd "$APP_DIR"
 
 export GRAVITY_DESKTOP_HOME="$APP_DIR"
 export GRAVITY_SERVE_URL="${GRAVITY_SERVE_URL:-http://127.0.0.1:8766}"
+# Distro python first so yt-dlp zipapp can import secretstorage for cookies.
+export PATH="/usr/bin:/usr/local/bin:${HOME}/.local/bin:${HOME}/.deno/bin:${PATH:-}"
+
+mkdir -p "${HOME}/.config/gravity-desktop"
+# env first so YTDLP_PATH / cookie prefs win over script defaults
+[[ -f "${HOME}/.config/gravity-desktop/env" ]] && source "${HOME}/.config/gravity-desktop/env"
+
+# Prefer wrapper (forces /usr/bin/python3 + user yt-dlp), then env, then ~/.local, then distro.
 if [[ -x "$APP_DIR/yt-dlp-run" ]]; then
   export YTDLP_PATH="$APP_DIR/yt-dlp-run"
+elif [[ -n "${YTDLP_PATH:-}" && -e "${YTDLP_PATH}" ]]; then
+  :
+elif [[ -x "${HOME}/.local/bin/yt-dlp" ]]; then
+  export YTDLP_PATH="${HOME}/.local/bin/yt-dlp"
 elif [[ -x "$APP_DIR/yt-dlp" ]]; then
   export YTDLP_PATH="$APP_DIR/yt-dlp"
 else
@@ -53,23 +65,13 @@ if [[ -z "${GRAVITY_COOKIES_BROWSER:-}" ]]; then
   fi
 fi
 
-mkdir -p "${HOME}/.config/gravity-desktop"
-[[ -f "${HOME}/.config/gravity-desktop/env" ]] && source "${HOME}/.config/gravity-desktop/env"
-
-# Cookie decrypt: apt python has secretstorage; yt-dlp-run uses .venv (must too).
+# Cookie decrypt: yt-dlp-run uses /usr/bin/python3 (secretstorage from apt).
 # Never test PATH python3 (miniforge) — that false-warned "secretstorage missing".
 if [[ ! -f "${HOME}/.config/gravity-desktop/cookies.txt" ]]; then
   if ! /usr/bin/python3 -c "import secretstorage" 2>/dev/null; then
     echo "WARN: the distro python has no secretstorage module. Install it with that machine's package tool. This program does not." >&2
   fi
-  if [[ -x "${APP_DIR}/.venv/bin/python3" ]] \
-     && ! "${APP_DIR}/.venv/bin/python3" -c "import secretstorage" 2>/dev/null; then
-    echo "WARN: .venv missing secretstorage (yt-dlp-run cookies-from-browser)." >&2
-    echo "  Fix: ${APP_DIR}/.venv/bin/pip install secretstorage" >&2
-  fi
 fi
-
-export PATH="${HOME}/.deno/bin:/usr/bin:/usr/local/bin:${HOME}/.local/bin:${PATH}"
 
 javac GravityDesktop.java DemosceneEngine.java Sigma9.java
 exec java GravityDesktop "$@"

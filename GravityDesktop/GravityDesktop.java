@@ -1515,8 +1515,7 @@ public class GravityDesktop {
         }
         args.add("--extractor-args");
         args.add(youtubePlayerClientArgs());
-        args.add("--remote-components");
-        args.add("ejs:github");
+        addRemoteComponentsArgs(args);
     }
 
     /** DASH 1080/2160 need tv_embedded / android_sdkless — web-only is 360p combined. */
@@ -1534,8 +1533,7 @@ public class GravityDesktop {
         }
         args.add("--extractor-args");
         args.add(youtubePlayerClientArgs());
-        args.add("--remote-components");
-        args.add("ejs:github");
+        addRemoteComponentsArgs(args);
     }
 
     private static void addRateLimitArgs(java.util.List<String> args) {
@@ -6951,9 +6949,11 @@ public class GravityDesktop {
      * "pythonJava" install: Java can invoke the Python helper (nls_video_pipe.py ensure) or direct install.
      */
     private static Boolean jsRuntimesSupported;
+    private static Boolean remoteComponentsSupported;
+    private static String ytdlpHelpCache;
 
-    private static boolean ytDlpSupportsJsRuntimes() {
-        if (jsRuntimesSupported != null) return jsRuntimesSupported;
+    private static String ytDlpHelpText() {
+        if (ytdlpHelpCache != null) return ytdlpHelpCache;
         try {
             Process p = new ProcessBuilder(YTDLP_PATH, "--help").redirectErrorStream(true).start();
             StringBuilder sb = new StringBuilder();
@@ -6961,11 +6961,35 @@ public class GravityDesktop {
             String line;
             while ((line = br.readLine()) != null) sb.append(line).append('\n');
             p.waitFor();
-            jsRuntimesSupported = sb.toString().contains("--js-runtimes");
+            ytdlpHelpCache = sb.toString();
         } catch (Exception e) {
-            jsRuntimesSupported = false;
+            ytdlpHelpCache = "";
         }
+        return ytdlpHelpCache;
+    }
+
+    private static boolean ytDlpSupportsJsRuntimes() {
+        if (jsRuntimesSupported != null) return jsRuntimesSupported;
+        jsRuntimesSupported = ytDlpHelpText().contains("--js-runtimes");
         return jsRuntimesSupported;
+    }
+
+    /** Distro yt-dlp (e.g. 2024.04) has no --remote-components; newer builds do. */
+    private static boolean ytDlpSupportsRemoteComponents() {
+        if (remoteComponentsSupported != null) return remoteComponentsSupported;
+        String off = System.getenv("GRAVITY_REMOTE_COMPONENTS");
+        if (off != null && (off.equals("0") || off.equalsIgnoreCase("off") || off.equalsIgnoreCase("none"))) {
+            remoteComponentsSupported = false;
+            return false;
+        }
+        remoteComponentsSupported = ytDlpHelpText().contains("--remote-components");
+        return remoteComponentsSupported;
+    }
+
+    private static void addRemoteComponentsArgs(java.util.List<String> args) {
+        if (!ytDlpSupportsRemoteComponents()) return;
+        args.add("--remote-components");
+        args.add("ejs:github");
     }
 
     private static String formatJsRuntimeArg(String jsRt) {

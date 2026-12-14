@@ -1327,10 +1327,15 @@ def _env_str(key: str, default: str) -> str:
     return v.strip() if v and v.strip() else default
 
 
+_YTDLP_REMOTE_COMPONENTS: Optional[bool] = None
+
+
 def resolve_ytdlp_path() -> str:
     script_dir = _SCRIPT_DIR
     for cand in (
         os.environ.get("YTDLP_PATH"),
+        str(script_dir / "yt-dlp-run"),
+        str(script_dir.parent / "GravityDesktop" / "yt-dlp-run"),
         str(script_dir / "yt-dlp"),
         str(Path.home() / "Downloads" / "GravityDesktop" / "yt-dlp"),
         str(Path.home() / ".local" / "bin" / "yt-dlp"),
@@ -1341,6 +1346,36 @@ def resolve_ytdlp_path() -> str:
             return cand
     found = shutil.which("yt-dlp")
     return found or "yt-dlp"
+
+
+def ytdlp_supports_remote_components() -> bool:
+    """Distro yt-dlp 2024.04 has no --remote-components; user builds do."""
+    global _YTDLP_REMOTE_COMPONENTS
+    if _YTDLP_REMOTE_COMPONENTS is not None:
+        return _YTDLP_REMOTE_COMPONENTS
+    off = (os.environ.get("GRAVITY_REMOTE_COMPONENTS") or "").strip().lower()
+    if off in ("0", "off", "none", "false"):
+        _YTDLP_REMOTE_COMPONENTS = False
+        return False
+    try:
+        proc = subprocess.run(
+            [resolve_ytdlp_path(), "--help"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+        text = (proc.stdout or "") + (proc.stderr or "")
+        _YTDLP_REMOTE_COMPONENTS = "--remote-components" in text
+    except Exception:
+        _YTDLP_REMOTE_COMPONENTS = False
+    return _YTDLP_REMOTE_COMPONENTS
+
+
+def remote_components_args() -> List[str]:
+    if not ytdlp_supports_remote_components():
+        return []
+    return ["--remote-components", "ejs:github"]
 
 
 def _gravity_env_file() -> Path:
@@ -1695,12 +1730,9 @@ def vpn_compat_ytdlp_args(
         args += ["--source-address", source_address]
     extra = youtube_player_client_args()
     if extra and (ipv4 or source_address or os.environ.get("GRAVITY_YT_EXTRACTOR_ARGS")):
-        args += ["--extractor-args", extra, "--remote-components", "ejs:github"]
+        args += ["--extractor-args", extra] + remote_components_args()
     elif ipv4 or source_address:
-        args += [
-            "--extractor-args", youtube_player_client_args(),
-            "--remote-components", "ejs:github",
-        ]
+        args += ["--extractor-args", youtube_player_client_args()] + remote_components_args()
     return args
 
 
@@ -1912,7 +1944,7 @@ def _build_ytdlp_cli_base(
         extra = youtube_player_client_args()
         if extra:
             args += ["--extractor-args", extra]
-        args += ["--remote-components", "ejs:github"]
+        args += remote_components_args()
     if impersonate is None:
         impersonate = (os.environ.get("GRAVITY_IMPERSONATE") or "chrome").strip()
     # YouTube JS/TLS challenge: do not impersonate Chrome. Identify as GravityDesktop.
