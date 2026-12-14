@@ -24,3 +24,5 @@ The picture stays a picture. The soundtrack is a sibling `.nls` file. Switcher l
 DOS Overair Binding Browsers. Before the next distribution, open the hits in Kate (user `nls`, clangd for the C), patch them, then run `dobb/dobb.sh`. Atom is not on this machine. BBEdit is the Mac checkout of the same tag. The scan looks for this machine's home, the old SCIS build path, and the kernel release string. It does not change the kernel. Who can edit is written in `dobb/v2.0.md`.
 
 `check-slate.sh` only checks that `java`, `javac`, `python3`, and `ffmpeg` are on `PATH`.
+
+The v2.1.2 plan is `dobb/v2.1.2.md`. Kate 26.08.3 is already installed for user `nls`. Its LSP client starts `clangd` for the C. `dobb/kate/servers.sh` names the Python package a person still installs, and the Java server that is not in the repositories.

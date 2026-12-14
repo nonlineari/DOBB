@@ -1,0 +1,10 @@
+{
+  "name": "DOBB",
+  "files": [
+    {
+      "directory": ".",
+      "filters": ["*.java", "*.py", "*.c", "*.h", "*.sh", "*.md", "*.html", "*.json"],
+      "recursive": 1
+    }
+  ]
+}

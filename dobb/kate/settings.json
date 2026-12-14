@@ -1,0 +1,47 @@
+{
+  "servers": {
+    "c": {
+      "highlightingModeRegex": "^(C|ANSI C89|Objective-C)$",
+      "rootIndicationFileNames": ["LABEL", "version.json"],
+      "servers": {
+        "clangd": {
+          "command": ["clangd", "-log=error", "--background-index"],
+          "url": "https://clangd.llvm.org"
+        }
+      }
+    },
+    "cpp": {
+      "use": "c",
+      "highlightingModeRegex": "^(C\\+\\+|ISO C\\+\\+|Objective-C\\+\\+)$"
+    },
+    "python": {
+      "highlightingModeRegex": "^Python$",
+      "rootIndicationFileNames": ["LABEL", "version.json"],
+      "servers": {
+        "pylsp": {
+          "command": ["pylsp", "--check-parent-process"],
+          "url": "https://github.com/python-lsp/python-lsp-server"
+        }
+      }
+    },
+    "java": {
+      "highlightingModeRegex": "^Java$",
+      "rootIndicationFileNames": ["LABEL", "version.json"],
+      "servers": {
+        "jdtls": {
+          "command": ["jdtls"],
+          "url": "https://github.com/eclipse-jdtls/eclipse.jdt.ls"
+        }
+      }
+    },
+    "bash": {
+      "highlightingModeRegex": "^(Bash|Shell)$",
+      "servers": {
+        "bash-language-server": {
+          "command": ["bash-language-server", "start"],
+          "url": "https://github.com/bash-lsp/bash-language-server"
+        }
+      }
+    }
+  }
+}
