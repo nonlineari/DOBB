@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Copy Gravity v1.2.1 into a home directory. Does not update the kernel and does not install packages.
+# Copy DOBB 2.0 into a home directory. Does not update the kernel and does not install packages.
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")" && pwd)"
-DEST="${1:-${HOME}/Gravity-v1.2.1}"
+DEST="${1:-${HOME}/Gravity-v2.0}"
 case "$DEST" in
   /|/boot|/boot/*|/usr|/usr/*|/lib|/lib/*|/lib64|/lib64/*)
     echo "Refusing $DEST. Install under the home directory." >&2
@@ -22,7 +22,7 @@ chmod +x "$DEST/install.sh" "$DEST/check-slate.sh" "$DEST/dobb/dobb.sh" \
   "$DEST/GravityDesktop/run.sh" "$DEST/GravitySwitcher/run.sh" \
   "$DEST/GravityServe/run-gravity-serve.sh" "$DEST/GravityServe/restart-gravity-serve.sh" \
   "$DEST/Gravity-NLS/apr12/apr12_play.py"
-echo "Gravity v1.2.1 installed at $DEST"
+echo "DOBB 2.0 installed at $DEST"
 echo "Desktop   $DEST/GravityDesktop/run.sh"
 echo "Switcher  $DEST/GravitySwitcher/run.sh"
 echo "Serve     $DEST/GravityServe/run-gravity-serve.sh"

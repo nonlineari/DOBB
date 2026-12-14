@@ -1128,6 +1128,7 @@ public class GravityDesktop {
         String home = System.getProperty("user.home");
         File[] candidates = {
             new File(APP_DIR, "../GravityServe/run-gravity-serve.sh"),
+            new File(home, "Gravity-v2.0/GravityServe/run-gravity-serve.sh"),
             new File(home, "Gravity-v1.2.1/GravityServe/run-gravity-serve.sh"),
             new File(APP_DIR, "run-gravity-serve.sh"),
             new File(APP_DIR, "nls-video-monitor/run-gravity-serve.sh"),
@@ -1297,6 +1298,7 @@ public class GravityDesktop {
         File run = null;
         for (File cand : new File[]{
             new File(APP_DIR, "../GravitySwitcher/run.sh"),
+            new File(home, "Gravity-v2.0/GravitySwitcher/run.sh"),
             new File(home, "Gravity-v1.2.1/GravitySwitcher/run.sh"),
             new File(home, "Projects/GravitySwitcher/run.sh"),
             new File(home, "Downloads/GravitySwitcher/run.sh"),

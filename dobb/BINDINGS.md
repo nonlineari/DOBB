@@ -1,4 +1,6 @@
-# DOBB — bindings cleared for v1.2.1
+# DOBB — bindings cleared for the v1.2.1 cut
+
+Carried into DOBB 2.0. The editor and push notes are in `v2.0.md`.
 
 Checked against the machine that held the v1.2.0 debug tree. OS was Omarchy 4.6.1, kernel 7.3.6-17-omarchy. Those facts are not written into the program.
 

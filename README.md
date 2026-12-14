@@ -1,8 +1,8 @@
-# Gravity v1.2.1
+# DOBB 2.0
 
 Userspace program for a new machine. It does not update the kernel and it does not install packages.
 
-GitHub `nonlineari/GravityDesktop` is still **v1.1.12** (pushed 2026-09-29, branch `main`). The debug tree on the machine that cut this copy identifies as **v1.2.0** and is not that git checkout. This directory is the v1.2.1 provisional copy.
+GitHub `nonlineari/GravityDesktop` is still **v1.1.12** (pushed 2026-09-29, branch `main`). The debug tree on the machine that cut this copy identifies as **v1.2.0** and is not that git checkout. This directory is **DOBB 2.0**. The notes are `dobb/v2.0.md`. The push waits for a signal.
 
 ## Folders
 
@@ -13,7 +13,7 @@ GitHub `nonlineari/GravityDesktop` is still **v1.1.12** (pushed 2026-09-29, bran
 | `GravityServe/` | `gravity-serve` on port 8766, including `POST /api/nlsc`. |
 | `Gravity-NLS/` | The NLS Codec and the APR12 player. |
 
-`install.sh` copies this tree into `~/Gravity-v1.2.1` unless you pass another directory under your home. It refuses `/`, `/boot`, and `/usr`.
+`install.sh` copies this tree into `~/Gravity-v2.0` unless you pass another directory under your home. It refuses `/`, `/boot`, and `/usr`.
 
 ## APR12
 
@@ -21,6 +21,6 @@ The picture stays a picture. The soundtrack is a sibling `.nls` file. Switcher l
 
 ## DOBB
 
-DOS Overair Binding Browsers. Before the next distribution, open the hits in Kate or BBEdit, patch them, then run `dobb/dobb.sh`. The scan looks for this machine's home, the old SCIS build path, and the kernel release string. It does not change the kernel.
+DOS Overair Binding Browsers. Before the next distribution, open the hits in Kate (user `nls`, clangd for the C), patch them, then run `dobb/dobb.sh`. Atom is not on this machine. BBEdit is the Mac checkout of the same tag. The scan looks for this machine's home, the old SCIS build path, and the kernel release string. It does not change the kernel. Who can edit is written in `dobb/v2.0.md`.
 
 `check-slate.sh` only checks that `java`, `javac`, `python3`, and `ffmpeg` are on `PATH`.

@@ -11,7 +11,7 @@ need() {
     fail=1
   fi
 }
-echo "Gravity v1.2.1 slate check"
+echo "DOBB 2.0 slate check"
 echo "program $ROOT"
 need java
 need javac

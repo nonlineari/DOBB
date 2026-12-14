@@ -12,7 +12,7 @@ if [[ -x /usr/bin/python3 ]] && /usr/bin/python3 -c "import yt_dlp" 2>/dev/null;
 elif command -v python3 >/dev/null && python3 -c "import yt_dlp" 2>/dev/null; then
   PY="$(command -v python3)"
 else
-  echo "python3 with yt_dlp was not found. Install yt-dlp for this user. Gravity v1.2.1 does not update the kernel." >&2
+  echo "python3 with yt_dlp was not found. Install yt-dlp for this user. DOBB 2.0 does not update the kernel." >&2
   exit 1
 fi
 # Optional: source ~/.config/gravity-desktop/env (from setup-cookies.sh --use-browser)

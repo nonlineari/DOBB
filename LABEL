@@ -1,7 +1,8 @@
-Gravity v1.2.1
+DOBB 2.0
 released 2026-12-15
-editors for the next cut: Kate, BBEdit
+editors: Kate on this machine (user nls, clangd). BBEdit on a Mac checkout. Atom is not installed.
 kernel: not updated by this program
+push: wait for the signal. See dobb/v2.0.md
 
 file preference
   source over class files

@@ -1,18 +1,23 @@
 {
   "name": "Gravity",
-  "version": "1.2.1",
-  "tag": "v1.2.1",
+  "version": "2.0.0",
+  "tag": "v2.0",
   "released": "2026-12-15",
-  "description": "Userspace Gravity program: Desktop, Switcher, Serve, and Gravity-NLS. No kernel update.",
-  "from": "1.2.0 debug on this machine. GitHub GravityDesktop was still v1.1.12.",
+  "description": "DOBB 2.0. Userspace Gravity program: Desktop, Switcher, Serve, and Gravity-NLS. No kernel update.",
+  "from": "v1.2.1 provisional cut. GitHub GravityDesktop was still v1.1.12. Debug tree on the machine is v1.2.0.",
   "components": {
-    "gravity_desktop": {"version": "1.2.1", "main": "GravityDesktop/GravityDesktop.java"},
-    "gravity_switcher": {"version": "1.2.1", "main": "GravitySwitcher/GravitySwitcher.java"},
-    "gravity_serve": {"version": "1.2.1", "main": "GravityServe/gravity_serve.html"},
-    "gravity_nls": {"version": "1.2.1", "main": "Gravity-NLS/apr12/apr12_play.py"}
+    "gravity_desktop": {"version": "2.0.0", "main": "GravityDesktop/GravityDesktop.java"},
+    "gravity_switcher": {"version": "2.0.0", "main": "GravitySwitcher/GravitySwitcher.java"},
+    "gravity_serve": {"version": "2.0.0", "main": "GravityServe/gravity_serve.html"},
+    "gravity_nls": {"version": "2.0.0", "main": "Gravity-NLS/apr12/apr12_play.py"}
   },
   "ports": {"gravity_server": 4242, "gravity_serve": 8766},
   "changelog": {
+    "2.0.0": [
+      "DOBB 2.0 is the distribution label. v1.2.1 stays the binding cut that this tree was copied from",
+      "Push waits for an explicit signal. The prepared remote is github.com/nonlineari/DOBB, tag v2.0",
+      "Inception on this machine is user nls in Kate with clangd, or this session for Java and Python"
+    ],
     "1.2.1": [
       "DOBB: this machine's home, hostname, and Debian apt lines are not part of the program",
       "APR12 plays a picture and a sibling .nls. The codec stays in Gravity-NLS",

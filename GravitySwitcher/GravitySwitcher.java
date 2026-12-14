@@ -1603,6 +1603,7 @@ public class GravitySwitcher {
         File here = new File(System.getProperty("user.dir"));
         File script = firstExisting(
             new File(here, "../Gravity-NLS/apr12/apr12_play.py"),
+            new File(home, "Gravity-v2.0/Gravity-NLS/apr12/apr12_play.py"),
             new File(home, "Gravity-v1.2.1/Gravity-NLS/apr12/apr12_play.py"),
             new File(home, "Projects/Gravity-NLS/apr12/apr12_play.py"));
         if (script == null) {

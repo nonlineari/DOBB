@@ -1,4 +1,4 @@
-# Working mechanics — v1.2.1 and Gravity-NLS
+# Working mechanics — DOBB 2.0 and Gravity-NLS
 
 Version 1 of NLS Codec is a 16-byte `NLSC` header and then interleaved little-endian 24-bit PCM at 48 kHz. The encoder shifts each high-24 S32 sample right by 8. The decoder shifts those three bytes left by 8. That path is drawn in `Gravity-NLS/docs/nlsc.html`.
 
