@@ -1,0 +1,113 @@
+diff --git a/noiseprotocol.cabal b/noiseprotocol.cabal
+--- a/noiseprotocol.cabal
++++ b/noiseprotocol.cabal
+@@ -67,6 +67,25 @@
+     hs-source-dirs:   app
+     default-language: Haskell2010
+ 
++executable noiseprotocol-keygen
++    import:           warnings
++    main-is:          Keygen.hs
++    build-depends:
++        base >=4.18 && <5,
++        noiseprotocol,
++        text
++    hs-source-dirs:   exe
++    default-language: Haskell2010
++
++executable noiseprotocol-vcodec
++    import:           warnings
++    main-is:          Vcodec.hs
++    build-depends:
++        base >=4.18 && <5,
++        noiseprotocol
++    hs-source-dirs:   exe
++    default-language: Haskell2010
++
+ test-suite noiseprotocol-test
+     import:           warnings
+     type:              exitcode-stdio-1.0
+diff --git a/exe/Keygen.hs b/exe/Keygen.hs
+new file mode 100644
+--- /dev/null
++++ b/exe/Keygen.hs
+@@ -0,0 +1,13 @@
++{-# LANGUAGE OverloadedStrings #-}
++
++-- | noiseprotocol-keygen
++-- Prints the public half of a fresh X25519 pair. The private half stays in
++-- this process and is not written to the catalog.
++module Main where
++
++import qualified Data.Text.IO as T
++
++import NoiseProtocol.Keys (generateKeyPair, keyPairPublicBase64)
++
++main :: IO ()
++main = generateKeyPair >>= T.putStrLn . keyPairPublicBase64
+diff --git a/exe/Vcodec.hs b/exe/Vcodec.hs
+new file mode 100644
+--- /dev/null
++++ b/exe/Vcodec.hs
+@@ -0,0 +1,45 @@
++{-# LANGUAGE OverloadedStrings #-}
++
++-- | noiseprotocol-vcodec
++-- The commands DOBB and the SCIS readme already name:
++--   decode-vp56 IN OUT
++--   encode-vp56 --variant vp6f IN OUT
++--   prepare-for-noise IN
++module Main where
++
++import System.Environment (getArgs)
++import System.Exit (die)
++import System.IO (hPutStrLn, stderr)
++
++import NoiseProtocol.VCodec
++  ( decodeVP56
++  , encodeVP56
++  , prepareVP56ForNoiseTransport
++  )
++import NoiseProtocol.VCodec.FFmpeg (VP56Variant(..))
++
++main :: IO ()
++main = getArgs >>= dispatch
++
++dispatch :: [String] -> IO ()
++dispatch ["decode-vp56", inp, out] =
++  decodeVP56 inp out >>= putStrLn
++dispatch ["encode-vp56", "--variant", variant, inp, out] =
++  encodeVP56 (parseVariant variant) inp out >>= putStrLn
++dispatch ["prepare-for-noise", inp] = do
++  (msg, _) <- prepareVP56ForNoiseTransport inp
++  putStrLn msg
++dispatch _ = do
++  hPutStrLn stderr $ unlines
++    [ "usage:"
++    , "  noiseprotocol-vcodec decode-vp56 IN OUT"
++    , "  noiseprotocol-vcodec encode-vp56 --variant vp6|vp6f|vp6a IN OUT"
++    , "  noiseprotocol-vcodec prepare-for-noise IN"
++    ]
++  die "noiseprotocol-vcodec: bad arguments"
++
++parseVariant :: String -> VP56Variant
++parseVariant "vp6"  = VP6
++parseVariant "vp6f" = VP6F
++parseVariant "vp6a" = VP6A
++parseVariant other  = error ("unknown VP56 variant: " <> other)
+diff --git a/noiseprotocol-keygen b/noiseprotocol-keygen
+new file mode 100644
+--- /dev/null
++++ b/noiseprotocol-keygen
+@@ -0,0 +1,3 @@
++#!/bin/bash
++cd "$(dirname "$0")"
++exec cabal run noiseprotocol-keygen -- "$@"
+diff --git a/noiseprotocol-vcodec b/noiseprotocol-vcodec
+new file mode 100644
+--- /dev/null
++++ b/noiseprotocol-vcodec
+@@ -0,0 +1,3 @@
++#!/bin/bash
++cd "$(dirname "$0")"
++exec cabal run noiseprotocol-vcodec -- "$@"

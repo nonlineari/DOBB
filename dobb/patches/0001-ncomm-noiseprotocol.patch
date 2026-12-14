@@ -1,0 +1,51 @@
+diff --git i/ncomm.sh w/ncomm.sh
+index 82c49d2..9123959 100755
+--- i/ncomm.sh
++++ w/ncomm.sh
+@@ -63,6 +63,36 @@ case "${1:-help}" in
+         echo -e "${BLUE}→${NC} Checking connection..."
+         ./automation-machine1n.sh check
+         ;;
++
++    noise)
++        # Local look at the SCIS Noise Protocol tools. No remote session.
++        here="$(cd "$(dirname "$0")" && pwd)"
++        root="${SCIS_ROOT:-}"
++        if [ -z "$root" ]; then
++            for cand in "$here/../SCIS" "${HOME}/Projects/SCIS"; do
++                if [ -x "$cand/noiseprotocol" ]; then
++                    root="$cand"
++                    break
++                fi
++            done
++        fi
++        echo "NCOMM noiseprotocol"
++        if [ -z "$root" ]; then
++            echo "SCIS noiseprotocol was not found"
++            exit 1
++        fi
++        echo "SCIS $root"
++        missing=0
++        for tool in noiseprotocol noiseprotocol-keygen noiseprotocol-vcodec; do
++            if [ -x "$root/$tool" ]; then
++                echo "ready $tool"
++            else
++                echo "missing $tool"
++                missing=1
++            fi
++        done
++        exit "$missing"
++        ;;
+     
+     help|*)
+         cat << EOF
+@@ -87,6 +117,9 @@ Quick commands for Machine 1 N automation:
+   ${BLUE}Advanced:${NC}
+     shell           Open SSH shell on Machine 1 N
+ 
++  ${BLUE}Noise Protocol:${NC}
++    noise           Local check for the SCIS noiseprotocol tools
++
+ Examples:
+   $0 deploy                    # First time setup
+   $0 status                    # Check Machine 1 N

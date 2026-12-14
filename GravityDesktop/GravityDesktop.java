@@ -3638,17 +3638,36 @@ public class GravityDesktop {
         });
     }
 
-    private static final String SCIS_ENGINE = System.getProperty("user.home") + "/Projects/SCIS/noiseprotocol";
     private static Process scisEngine;
+
+    /** SCIS noiseprotocol: SCIS_PROTOCOL, then a sibling SCIS, then ~/Projects/SCIS. */
+    private static File scisEngineFile() {
+        String env = System.getenv("SCIS_PROTOCOL");
+        String home = System.getProperty("user.home");
+        File fromEnv = env == null || env.isBlank() ? null : new File(env);
+        return firstFile(
+            fromEnv,
+            new File(APP_DIR, "../SCIS/noiseprotocol"),
+            new File(home, "Gravity-v2.0/SCIS/noiseprotocol"),
+            new File(home, "Projects/SCIS/noiseprotocol"));
+    }
+
+    private static File firstFile(File... files) {
+        for (File f : files) {
+            if (f != null && f.isFile()) return f;
+        }
+        return null;
+    }
 
     /** Start the SCIS engine from its project path when it is not already running. */
     private static void ensureScisEngine() {
         if (scisProtocolRunning()) return;
-        File bin = new File(SCIS_ENGINE);
-        if (!bin.isFile() || !bin.canExecute()) return;
+        File bin = scisEngineFile();
+        if (bin == null || !bin.canExecute()) return;
         try {
             ProcessBuilder pb = new ProcessBuilder(bin.getAbsolutePath());
-            pb.directory(new File(System.getProperty("user.home"), "Projects/SCIS"));
+            File parent = bin.getParentFile();
+            if (parent != null) pb.directory(parent);
             pb.redirectOutput(ProcessBuilder.Redirect.DISCARD);
             pb.redirectError(ProcessBuilder.Redirect.DISCARD);
             scisEngine = pb.start();
@@ -3664,7 +3683,14 @@ public class GravityDesktop {
     }
 
     private static boolean ncommCommReady() {
-        return new File(System.getProperty("user.home"), "Projects/NCOMM/ncomm.sh").isFile();
+        String env = System.getenv("NCOMM_COMM");
+        String home = System.getProperty("user.home");
+        File fromEnv = env == null || env.isBlank() ? null : new File(env);
+        return firstFile(
+            fromEnv,
+            new File(APP_DIR, "../NCOMM/ncomm.sh"),
+            new File(home, "Gravity-v2.0/NCOMM/ncomm.sh"),
+            new File(home, "Projects/NCOMM/ncomm.sh")) != null;
     }
 
     private static boolean scisProtocolRunning() {

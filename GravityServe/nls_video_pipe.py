@@ -459,8 +459,49 @@ class Job:
 
 # ----------------------------- DB Helpers -----------------------------
 AGREEMENT_PATH = Path.home() / ".config" / "gravity-desktop" / "agreement"
-SCIS_PROTOCOL_BIN = Path.home() / "Projects/SCIS/noiseprotocol"
-NCOMM_COMM = Path.home() / "Projects/NCOMM/ncomm.sh"
+
+
+def _first_file(candidates: list) -> Optional[Path]:
+    for cand in candidates:
+        if not cand:
+            continue
+        path = Path(cand)
+        if path.is_file():
+            return path
+    return None
+
+
+def scis_protocol_bin() -> Optional[Path]:
+    """SCIS noiseprotocol: SCIS_PROTOCOL, then a sibling SCIS, then ~/Projects/SCIS."""
+    here = Path(__file__).resolve().parent
+    return _first_file([
+        os.environ.get("SCIS_PROTOCOL", ""),
+        here.parent / "SCIS" / "noiseprotocol",
+        Path.home() / "Gravity-v2.0" / "SCIS" / "noiseprotocol",
+        Path.home() / "Projects" / "SCIS" / "noiseprotocol",
+    ])
+
+
+def scis_tool(env_name: str, filename: str) -> str:
+    found = _first_file([os.environ.get(env_name, "")])
+    if found is not None:
+        return str(found)
+    engine = scis_protocol_bin()
+    if engine is not None:
+        sibling = engine.parent / filename
+        if sibling.is_file():
+            return str(sibling)
+    return ""
+
+
+def ncomm_comm_path() -> Optional[Path]:
+    here = Path(__file__).resolve().parent
+    return _first_file([
+        os.environ.get("NCOMM_COMM", ""),
+        here.parent / "NCOMM" / "ncomm.sh",
+        Path.home() / "Gravity-v2.0" / "NCOMM" / "ncomm.sh",
+        Path.home() / "Projects" / "NCOMM" / "ncomm.sh",
+    ])
 
 
 def scis_protocol_running() -> bool:
@@ -478,7 +519,10 @@ def scis_protocol_running() -> bool:
     for line in (listed.stdout or "").splitlines():
         if "noiseprotocol-keygen" in line or "noiseprotocol-vcodec" in line:
             continue
-        if str(SCIS_PROTOCOL_BIN) in line or line.strip().endswith("/noiseprotocol"):
+        engine = scis_protocol_bin()
+        if engine is not None and str(engine) in line:
+            return True
+        if line.strip().endswith("/noiseprotocol"):
             return True
         if "/SCIS/SCIS" in line or line.strip().endswith("/scis"):
             return True
@@ -487,7 +531,7 @@ def scis_protocol_running() -> bool:
 
 def ncomm_comm_ready() -> bool:
     """NCOMM is the other half of the API association."""
-    return NCOMM_COMM.is_file()
+    return ncomm_comm_path() is not None
 
 
 def communication_ready() -> tuple:
@@ -2495,7 +2539,7 @@ def prepare_interstellar_nonlinear_gravity(video_path: Path) -> Path:
     Then prepare raw VP56 packets for Noise Protocol gravity transport (SCIS style).
     Integrates with the monitor pipeline for artistic NLS Visualist data.
     """
-    vcodec_bin = os.environ.get("SCIS_VCODEC", "")
+    vcodec_bin = scis_tool("SCIS_VCODEC", "noiseprotocol-vcodec")
     vp56_out = video_path.with_suffix(".vp6f.interstellar.mov")
     raw_packets = video_path.with_suffix(".vp56-gravity-packets.bin")
     if not vcodec_bin or not os.path.isfile(vcodec_bin):
@@ -9029,7 +9073,7 @@ def cmd_catalog(args):
         data["gravity_prepared"] = True
         data["raw_h264_stream"] = str(h264)
         try:
-            keygen_bin = os.environ.get("SCIS_KEYGEN", "")
+            keygen_bin = scis_tool("SCIS_KEYGEN", "noiseprotocol-keygen")
             if os.path.exists(keygen_bin):
                 key_out = subprocess.check_output([keygen_bin], text=True)
                 data["noise_gravity_keys"] = key_out.strip()
