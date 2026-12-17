@@ -14,6 +14,37 @@ Follow these operations in order. Paths below assume the default install at `~/G
 
 Serve can listen on HTTP while still reporting **offline** for protocol until SCIS is **running** and NCOMM’s `ncomm.sh` **exists**.
 
+## 0a. Version the client should read
+
+This program is DOBB 2.0. Root `version.json` says version `2.0.0`, tag `v2.0`, released 2026-12-15. The GravityDesktop repository is a separate tree and stays at v1.1.12.
+
+Serve loads `GravityServe/version.json`. That file is not in the install, so `/api/running` and `/api/version` fall back to `0.0.0` / `v0.0.0`. The version for this program is `2.0.0`.
+
+## 0b. Compilation signature (protocol missing)
+
+`.class` files stay out of git. See `LABEL`. A full `javac` of this tree, with the `noiseprotocol` executable missing, produced 46 class files on OpenJDK 27.0.1.1:
+
+- `GravityDesktop/GravityDesktop.java`
+- `GravityDesktop/DemosceneEngine.java`
+- `GravityDesktop/Sigma9.java`
+- `GravitySwitcher/GravitySwitcher.java`
+
+Per-file SHA-256 lines are `dobb/class-sha256.txt`. Paths there are relative to the compile output (`desktop/…`, `switcher/…`). The class bytes are not in the repo. Recompile and compare.
+
+Aggregate SHA-256, over paths sorted, each path as UTF-8, a NUL byte, then the class bytes:
+
+`ce615e2cd7bde81c15881d859f898cbb386bc8d9877c81df9bfb817d7311e17a`
+
+This digest stops at the class files. It does not cover `noiseprotocol`.
+
+## 0c. Signature secret (client notice)
+
+The signature secret is the Noise static private key: the first 32 bytes of the 64-byte `priv||pub` value in SCIS `NoiseProtocol.Keys`. The client does not receive that key. It is absent from this repository, from this file, and from the gravity socket.
+
+`noiseprotocol-keygen` is written so the private half stays in that process. After the server admits a client, the greeting is the fixed prologue `GRAVITY\x00\x01`, then 32 bytes of `0x42`, 32 server bytes, and 48 bytes of `0x43`.
+
+Communication stays offline until a running process has a path ending in `/noiseprotocol`, and `ncomm.sh` is present. Until then the client text is `Noise protocol evolves — run SCIS`. The server closes the socket before the prologue, `/api/gravity` stays `"connected": false` with `"error": "gravity handshake closed"`, and the page pill stays **gravity offline**. The Serve pipeline worker can already be `"running": true`. An open port 4242 is the same split: the port accepts, and Gravity Live is the handshake.
+
 ## 1. Prerequisites (slate)
 
 Put these on `PATH` with your machine’s package tool (this repo does not run it):
@@ -199,6 +230,7 @@ Config directory: `~/.config/gravity-desktop/` (`agreement`, `env`, cookies).
 - [ ] `./install.sh` → `~/Gravity-v2.0`
 - [ ] `~/.config/gravity-desktop/agreement` contains `agree gravity-desktop`
 - [ ] NCOMM at `~/Projects/NCOMM` (patched)
-- [ ] SCIS `noiseprotocol` **running**
+- [ ] SCIS `noiseprotocol` **running** (the signature secret stays in that process; the client is not given the key)
+- [ ] `/api/gravity` shows `"connected": true` (open port 4242 alone leaves the pill on gravity offline)
 - [ ] `run-gravity-serve.sh` then `GravityDesktop/run.sh`
 - [ ] `/api/running` shows `communication: true` and `gravity_connected: true`
