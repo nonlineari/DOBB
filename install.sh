@@ -23,6 +23,10 @@ chmod +x "$DEST/install.sh" "$DEST/check-slate.sh" "$DEST/dobb/dobb.sh" \
   "$DEST/GravityDesktop/run.sh" "$DEST/GravitySwitcher/run.sh" \
   "$DEST/GravityServe/run-gravity-serve.sh" "$DEST/GravityServe/restart-gravity-serve.sh" \
   "$DEST/Gravity-NLS/apr12/apr12_play.py"
+if [[ -f "$DEST/dobb/omarchy/gravity-switcher.desktop" ]]; then
+  mkdir -p "${HOME}/.local/share/applications"
+  cp "$DEST/dobb/omarchy/gravity-switcher.desktop" "${HOME}/.local/share/applications/gravity-switcher.desktop"
+fi
 echo "DOBB 2.0 installed at $DEST"
 echo "Desktop   $DEST/GravityDesktop/run.sh"
 echo "Switcher  $DEST/GravitySwitcher/run.sh"

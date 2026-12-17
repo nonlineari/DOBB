@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Gravity Switcher
+Comment=DOBB Gravity Switcher
+Exec=sh -c 'exec "$HOME/Gravity-v2.0/GravitySwitcher/run.sh"'
+Icon=applications-system
+Terminal=false
+Type=Application
+Categories=AudioVideo;Utility;
+StartupWMClass=GravitySwitcher

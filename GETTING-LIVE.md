@@ -66,7 +66,25 @@ Line must parse as: `agree` then `gravity-desktop` (case-insensitive).
 printf 'YTDLP_PATH=%s\n' "$(command -v yt-dlp || echo /usr/bin/yt-dlp)" >> ~/.config/gravity-desktop/env
 ```
 
-`run-gravity-serve.sh` sources that env file. Direct downloads land in `~/Downloads`.
+`run-gravity-serve.sh` sources that env file and, when `yt-dlp` is a zipapp, puts that file on `PYTHONPATH` so `import yt_dlp` succeeds. Direct downloads land in `~/Downloads`.
+
+### Omarchy launcher
+
+```bash
+mkdir -p ~/.local/share/applications
+cp ~/Gravity-v2.0/dobb/omarchy/gravity-switcher.desktop ~/.local/share/applications/
+```
+
+The launcher entry runs `~/Gravity-v2.0/GravitySwitcher/run.sh`.
+
+### Interlaterus
+
+```bash
+git clone https://github.com/nonlineari/interlaterus-omarchy.git ~/Projects/interlaterus-omarchy
+ln -sfn ~/Projects/interlaterus-omarchy ~/Gravity-v2.0/interlaterus-omarchy
+ln -sfn ~/Projects/interlaterus-omarchy/interlaterus_desktop.py ~/Gravity-v2.0/GravityDesktop/interlaterus_desktop.py
+ln -sfn ~/Projects/interlaterus-omarchy/interlaterus_desktop.py ~/Gravity-v2.0/GravityServe/interlaterus_desktop.py
+```
 
 ## 5. Companion trees: NCOMM and SCIS
 
