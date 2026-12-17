@@ -8,6 +8,13 @@ cd "$DIR"
 export PATH="/usr/bin:/usr/local/bin:${HOME}/.local/bin:${HOME}/.deno/bin:${PATH:-}"
 # Optional: source ~/.config/gravity-desktop/env (YTDLP_PATH, cookies, VPN)
 [[ -f "${HOME}/.config/gravity-desktop/env" ]] && source "${HOME}/.config/gravity-desktop/env"
+# Arch yt-dlp is a zipapp at /usr/bin/yt-dlp. import yt_dlp works when that file is on PYTHONPATH.
+for cand in "${HOME}/.local/bin/yt-dlp" /usr/local/bin/yt-dlp /usr/bin/yt-dlp; do
+  if [[ -f "$cand" ]]; then
+    export PYTHONPATH="${cand}${PYTHONPATH:+:${PYTHONPATH}}"
+    break
+  fi
+done
 if [[ -x "${DIR}/yt-dlp-run" ]]; then
   export YTDLP_PATH="${DIR}/yt-dlp-run"
 elif [[ -n "${YTDLP_PATH:-}" && -e "${YTDLP_PATH}" ]]; then
